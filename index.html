@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasker - Stay Focused</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+    <div class="dashboard-wrapper">
+        
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 3-10 5 10 5 10-5-10-5Z"/>
+                        <path d="m2 17 10 5 10-5"/>
+                        <path d="m2 12 10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="header-titles">
+                    <h1>Tasker</h1>
+                    <p class="date-subtitle" id="live-dashboard-date">Wednesday, July 1 • Stay focused today</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary open-modal-trigger shadow-glow" type="button">+ New task</button>
+            </div>
+        </header>
+
+        <!-- Metric Counter Cards Row -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="card-header"><span>Total</span><span class="card-icon icon-total"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span></div>
+                <div class="metric-value" id="total-count">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="card-header"><span>Completed</span><span class="card-icon icon-completed"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                <div class="metric-value" id="completed-count">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="card-header"><span>Pending</span><span class="card-icon icon-pending"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></span></div>
+                <div class="metric-value" id="pending-count">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="card-header"><span>Due today</span><span class="card-icon icon-due"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div>
+                <div class="metric-value" id="due-count">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="card-header"><span>Overdue</span><span class="card-icon icon-overdue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span></div>
+                <div class="metric-value" id="overdue-count">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="card-header"><span>Progress</span><span class="card-icon icon-progress">%</span></div>
+                <div class="metric-value" id="progress-count">0%</div>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div></div>
+            </div>
+        </section>
+
+        <!-- Search and Filter Toolbar Options -->
+        <section class="toolbar-section">
+            <div class="search-sort-row">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search tasks by title, description, or category..." class="search-input" id="search-bar">
+                </div>
+                <!-- Custom Dropdown Component Layout (Matches image_25659c.png) -->
+                <div class="custom-dropdown" id="sort-dropdown">
+                    <button class="dropdown-trigger" type="button" id="sort-trigger">
+                        <!-- Up & Down Sort Arrows Icon -->
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity: 0.8;">
+                            <path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>
+                        </svg>
+                        <span id="current-sort-label">Created date</span>
+                        <!-- Down Chevron Arrow -->
+                        <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity: 0.5; margin-left: 4px;">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <!-- Floating Menu Option Panel Layer -->
+                    <div class="dropdown-menu-panel hidden" id="sort-menu">
+                        <div class="dropdown-item active" data-value="created">
+                            <span>Created date</span>
+                            <svg class="check-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="dropdown-item" data-value="due">
+                            <span>Due date</span>
+                        </div>
+                        <div class="dropdown-item" data-value="priority">
+                            <span>Priority</span>
+                        </div>
+                        <div class="dropdown-item" data-value="alphabetical">
+                            <span>Alphabetical</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="filters-row">
+                <button class="filter-pill active" type="button">All</button>
+                <button class="filter-pill" type="button">Active</button>
+                <button class="filter-pill" type="button">Completed</button>
+                <button class="filter-pill" type="button">High priority</button>
+                <button class="filter-pill" type="button">Due today</button>
+                <button class="filter-pill" type="button">Overdue</button>
+            </div>
+        </section>
+
+        <!-- Main Workspace Canvas Area -->
+        <main class="workspace-area">
+            <!-- Empty Workspace view from image_1af076.png -->
+            <div id="empty-state-view" class="empty-state">
+                <div class="workspace-illustration">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3ab4f2" stroke-width="2.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                </div>
+                <h2>Your workspace is clear</h2>
+                <p>Create your first task and start turning ideas into progress.</p>
+                <button class="btn-primary open-modal-trigger shadow-glow" type="button">+ Create a task</button>
+            </div>
+
+            <!-- Active Lists Row Container -->
+            <div id="tasks-feed-list" class="tasks-feed-container hidden"></div>
+        </main>
+
+        <footer class="dashboard-footer">
+            <p>Data saved locally in your browser · Built for focus</p>
+        </footer>
+    </div>
+
+    <!-- MODAL POPUP LAYER (Kept visually hidden and layout isolated) -->
+    <div id="task-modal" class="modal-backdrop hidden">
+        <div class="modal-surface animate-pop-in">
+            <div class="modal-header">
+                <h2>New task</h2>
+                <button class="modal-close-icon-btn" id="close-modal-btn" type="button">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id-field" value="">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="task-title" placeholder="What needs to be done?" required class="form-input-control">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="task-description" placeholder="Add more details (optional)" rows="3" class="form-input-control textarea-control"></textarea>
+                </div>
+                <div class="form-row-split">
+                    <div class="form-group split-half">
+                        <label>Priority</label>
+                        <select id="task-priority" class="form-input-control select-control">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group split-half">
+                    <label>Due date</label>
+                    <div class="custom-datepicker-container" id="datepicker-container">
+                        <div class="datepicker-trigger" id="datepicker-trigger">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span id="selected-date-label">Pick a date</span>
+                        </div>
+                        
+                        <input type="hidden" id="task-due-date">
+
+                        <div class="datepicker-calendar-popover hidden" id="datepicker-popover">
+                            <div class="calendar-nav-header">
+                                <button type="button" class="cal-nav-btn" id="cal-prev-month">&lt;</button>
+                                <span class="cal-month-title" id="cal-month-year-title">July 2026</span>
+                                <button type="button" class="cal-nav-btn" id="cal-next-month">&gt;</button>
+                            </div>
+                            
+                            <div class="calendar-weekdays-row">
+                                <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                            </div>
+                            
+                            <div class="calendar-days-grid" id="calendar-days-grid">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="category-input-row">
+                        <div class="custom-select-container dynamic-flex" id="category-dropdown">
+                            <div class="select-trigger-box" id="category-trigger">
+                                <span id="selected-category-label">Personal</span>
+                                <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity: 0.5;">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            
+                            <div class="category-menu-panel hidden" id="category-menu">
+                                <div class="category-options-list" id="category-options-list">
+                                    </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="add-category-inline-btn" id="add-custom-cat-btn" aria-label="Add new category">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="task-category" value="Personal">
+
+                    <div id="custom-category-input-block" class="custom-cat-creation-box hidden animate-pop-in">
+                        <input type="text" id="new-custom-category-input" placeholder="Enter custom category name..." class="form-input-control">
+                        <div class="cat-creation-actions">
+                            <button type="button" class="btn-cat-action btn-cat-cancel" id="cancel-cat-creation">Cancel</button>
+                            <button type="button" class="btn-cat-action btn-cat-confirm" id="confirm-cat-creation">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn-submit-action shadow-glow" id="submit-modal-btn">Create task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

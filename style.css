@@ -1,0 +1,1181 @@
+/* ==========================================================================
+   1. Design Tokens & Theme Variables Configuration
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+:root {
+    /* Layout Sizing Parameters */
+    --radius: 0.875rem;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-3xl: calc(var(--radius) + 12px);
+
+    /* Typography Hierarchy Stacks */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    /* Light Mode Interface Color Mapping Definitions */
+    --background: oklch(0.99 0.003 250);
+    --foreground: oklch(0.2 0.03 260);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.03 260);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.03 260);
+
+    --primary: oklch(0.58 0.19 258);
+    --primary-foreground: oklch(0.99 0.003 250);
+    --primary-glow: oklch(0.72 0.16 258);
+
+    --secondary: oklch(0.965 0.008 255);
+    --secondary-foreground: oklch(0.25 0.03 260);
+
+    --muted: oklch(0.965 0.008 255);
+    --muted-foreground: oklch(0.52 0.02 258);
+
+    --accent: oklch(0.95 0.02 258);
+    --accent-foreground: oklch(0.3 0.05 258);
+
+    --destructive: oklch(0.6 0.22 25);
+    --destructive-foreground: oklch(0.99 0.003 250);
+
+    --success: oklch(0.68 0.16 155);
+    --success-foreground: oklch(0.99 0 0);
+    --warning: oklch(0.78 0.16 75);
+    --warning-foreground: oklch(0.25 0.05 75);
+    --info: oklch(0.68 0.14 230);
+    --info-foreground: oklch(0.99 0 0);
+
+    --priority-low: oklch(0.68 0.13 210);
+    --priority-medium: oklch(0.75 0.15 75);
+    --priority-high: oklch(0.62 0.22 20);
+
+    --border: oklch(0.92 0.01 258);
+    --input: oklch(0.92 0.01 258);
+    --ring: oklch(0.58 0.19 258);
+
+    /* Elevation Shadow Specs */
+    --shadow-elegant: 0 1px 2px 0 oklch(0.2 0.04 260 / 0.04),
+                      0 8px 24px -8px oklch(0.2 0.04 260 / 0.08);
+    --shadow-glow: 0 8px 32px -8px color-mix(in oklab, var(--primary) 40%, transparent);
+    --shadow-card: 0 1px 3px 0 oklch(0.2 0.04 260 / 0.06),
+                   0 1px 2px -1px oklch(0.2 0.04 260 / 0.04);
+}
+
+/* Dark Mode Interface Color Mapping Definitions (Matches Reference Images) */
+.dark, [data-theme="dark"] {
+    --background: oklch(0.14 0.015 260); /* Deeper slick charcoal backdrop */
+    --foreground: oklch(0.97 0.005 250);
+
+    --card: oklch(0.18 0.018 260); /* Subtle elevated workspace card surfaces */
+    --card-foreground: oklch(0.97 0.005 250);
+
+    --popover: oklch(0.21 0.025 260);
+    --popover-foreground: oklch(0.97 0.005 250);
+
+    --primary: oklch(0.68 0.16 245); /* Refined vivid tasker action blue button */
+    --primary-foreground: oklch(0.16 0.02 260);
+    --primary-glow: oklch(0.8 0.14 258);
+
+    --secondary: oklch(0.24 0.02 260);
+    --secondary-foreground: oklch(0.97 0.005 250);
+
+    --muted: oklch(0.22 0.02 260);
+    --muted-foreground: oklch(0.62 0.015 258);
+
+    --accent: oklch(0.26 0.025 258);
+    --accent-foreground: oklch(0.97 0.005 250);
+
+    --destructive: oklch(0.65 0.22 25);
+    --destructive-foreground: oklch(0.99 0 0);
+
+    --success: oklch(0.72 0.16 155);
+    --success-foreground: oklch(0.16 0.02 260);
+    --warning: oklch(0.8 0.16 75);
+    --warning-foreground: oklch(0.2 0.03 260);
+    --info: oklch(0.72 0.14 230);
+    --info-foreground: oklch(0.16 0.02 260);
+
+    --priority-low: oklch(0.72 0.13 210);
+    --priority-medium: oklch(0.8 0.15 75);
+    --priority-high: oklch(0.68 0.22 20);
+
+    --border: oklch(1 0 0 / 8%);
+    --input: oklch(1 0 0 / 10%);
+    --ring: oklch(0.68 0.16 245);
+}
+
+/* ==========================================================================
+   2. Global Reset / Base Standardizations
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. Main Dashboard UI Structure Layout Shell
+   ========================================================================== */
+.dashboard-wrapper {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Dashboard Header Row Configuration */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: color-mix(in oklab, var(--primary) 15%, transparent);
+    color: var(--primary);
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-card);
+}
+
+.header-titles h1 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.date-subtitle {
+    font-size: 0.88rem;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Elements Action Buttons Layer */
+.btn-primary {
+    background-color: var(--primary);
+    color: oklch(0.12 0.015 260); /* Clean dark contrast text profile */
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 22px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.icon-btn {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--muted);
+}
+
+/* ==========================================================================
+   4. Statistical Overview Counter Cards Grid Row
+   ========================================================================== */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.metric-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-card);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+}
+
+.card-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tints matching the original reference indicators context */
+.icon-total { background: rgba(88, 101, 242, 0.08); color: #5865f2; }
+.icon-completed { background: rgba(35, 165, 90, 0.08); color: #23a55a; }
+.icon-pending { background: rgba(58, 180, 242, 0.08); color: #3ab4f2; }
+.icon-due { background: rgba(180, 130, 250, 0.08); color: #b482fa; }
+.icon-overdue { background: rgba(242, 63, 67, 0.08); color: #f23f43; }
+.icon-progress { background: rgba(242, 163, 58, 0.08); color: #f2a33a; }
+
+.metric-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    color: var(--foreground);
+}
+
+/* Custom internal card linear tracker bar block layout */
+.progress-bar-container {
+    width: 100%;
+    height: 5px;
+    background: var(--muted);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   5. Interactive Controls Panel Block (Toolbar System)
+   ========================================================================== */
+.toolbar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.search-sort-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted-foreground);
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    padding: 12px 16px 12px 46px;
+    border-radius: 28px;
+    outline: none;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 20%, transparent);
+}
+
+.sort-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.select-wrapper {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+}
+
+.sort-select {
+    background: transparent;
+    border: none;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 11px 0;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Filter Tab Navigation Row Pills Framework */
+.filters-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-pill {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    background-color: var(--muted);
+    border-color: color-mix(in oklab, var(--border) 150%, white);
+}
+
+.filter-pill.active {
+    background-color: color-mix(in oklab, var(--primary) 18%, transparent);
+    color: var(--primary);
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   6. Core Tasks View Workspace Dashboard
+   ========================================================================== */
+.workspace-area {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-2xl);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+/* Empty View Element Structural Framing Layout definitions */
+.empty-state {
+    text-align: center;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px;
+}
+
+.workspace-illustration {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-elegant);
+}
+
+.empty-state h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   7. Functional Rendered Task Rows Components Formatting
+   ========================================================================== */
+/* ==========================================================================
+   Tasks Feed Scroll Window Configuration (Matches image_85d2cb.png)
+   ========================================================================== */
+.tasks-feed-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    
+    /* Scroll configuration properties */
+    max-height: 480px;          /* Restricts the window height to contain long lists */
+    overflow-y: auto;          /* Enables vertical scrolling only when content overflows */
+    overflow-x: hidden;        /* Prevents horizontal layout shifts */
+    padding-right: 12px;       /* Adds a buffer gap between the cards and the scrollbar track */
+    
+    /* Apply custom sleek scrollbar styling variables */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* Custom WebKit Scrollbar Adjustments for Chrome, Safari, and Edge */
+.tasks-feed-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tasks-feed-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tasks-feed-container::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+}
+
+.tasks-feed-container::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.25); /* Brightens smoothly when hovered */
+}
+
+.task-row-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.task-row-card:hover {
+    border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+    transform: translateY(-1px);
+}
+
+.task-card-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+}
+
+.drag-handle-dots {
+    color: var(--muted-foreground);
+    opacity: 0.35;
+    cursor: grab;
+    padding-top: 3px;
+}
+
+/* Custom Checkbox circle overrides */
+.checkbox-circle-toggle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--muted-foreground);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    color: oklch(0.12 0.015 260);
+    transition: all 0.2s ease;
+}
+
+.checkbox-circle-toggle:hover {
+    border-color: var(--primary);
+    background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.checkbox-circle-toggle.checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Details Section Box Parameters */
+.task-contents-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-item-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.task-item-desc {
+    font-size: 0.9rem;
+    color: var(--muted-foreground);
+    line-height: 1.45;
+}
+
+/* Dynamic Pill System Layout */
+.task-badges-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.badge-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-priority.priority-low {
+    background-color: rgba(60, 130, 250, 0.08);
+    color: var(--priority-low);
+}
+
+.badge-priority.priority-medium {
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #f59e0b; /* Precise Amber Tone match to reference card */
+}
+
+.badge-priority.priority-high {
+    background-color: rgba(239, 68, 68, 0.08);
+    color: var(--priority-high);
+}
+
+.badge-cat {
+    background-color: var(--muted);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+}
+
+.badge-date {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+}
+
+/* Row Manipulation Action Icons Button Layout context */
+.task-card-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-row-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted-foreground);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.action-row-btn:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+}
+
+.action-row-btn.action-delete-btn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Complete state modification rule styles */
+.task-done-state .task-item-title {
+    text-decoration: line-through;
+    opacity: 0.45;
+}
+
+.task-done-state .task-item-desc {
+    opacity: 0.35;
+}
+
+/* ==========================================================================
+   8. Isolated Layer Overlay Dialog Component (Popups)
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* Isolated system layers index configuration avoiding layout overlap overrides */
+}
+
+.modal-surface {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    box-shadow: var(--shadow-elegant);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.modal-close-icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted-foreground);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.15s ease;
+}
+
+.modal-close-icon-btn:hover {
+    color: var(--foreground);
+}
+
+/* Form inputs layout settings variables */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.form-input-control {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input-control:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 25%, transparent);
+}
+
+.textarea-control {
+    resize: vertical;
+    min-height: 84px;
+}
+
+/* Split Twin Input Fields Column parameters */
+.form-row-split {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.split-half {
+    flex: 1;
+}
+
+.select-control {
+    cursor: pointer;
+}
+
+/* Dialog lower controls action button group layout row */
+.modal-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: none;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 20px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-cancel:hover {
+    background-color: var(--muted);
+}
+
+.btn-submit-action {
+    background-color: var(--primary);
+    color: oklch(0.12 0.015 260);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: var(--shadow-glow);
+}
+
+/* ==========================================================================
+   9. Document Footers / Micro Interactions Animations
+   ========================================================================== */
+.dashboard-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    margin-top: 20px;
+}
+
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-pop-in {
+    animation: pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   Custom Floating Dropdown Component (Matches image_25659c.png)
+   ========================================================================== */
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-trigger {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    border-radius: 20px;
+    padding: 9px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dropdown-trigger:hover {
+    background-color: var(--muted);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.dropdown-menu-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 220px;
+    background-color: #141722; /* Specific deep slate floating backdrop shade */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.6), 
+                0 4px 12px -4px rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    color: #94a3b8; /* Muted option color text profile */
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    user-select: none;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+}
+
+/* Active Highlight Tint Configuration Matching image_25659c.png */
+.dropdown-item.active {
+    background-color: rgba(58, 180, 242, 0.08); /* Faint light-blue window tint backing */
+    color: #3ab4f2; /* Styled text color highlight */
+}
+
+.dropdown-item.active:hover {
+    background-color: rgba(58, 180, 242, 0.12);
+}
+
+.check-icon {
+    color: #3ab4f2;
+}
+
+/* ==========================================================================
+   Custom Calendar Popover Component (Matches image_85b1fe.png)
+   ========================================================================== */
+.custom-datepicker-container {
+    position: relative;
+    width: 100%;
+}
+
+.datepicker-trigger {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s ease;
+}
+
+.datepicker-trigger:hover {
+    border-color: var(--ring);
+}
+
+.datepicker-calendar-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 280px;
+    background-color: #141722; /* Pure slate-dark window popover canvas wrapper profile */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+    z-index: 10000; /* Keeps dropdown over form boundaries elements context */
+}
+
+.calendar-nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.cal-month-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.cal-nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.cal-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.calendar-weekdays-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b; /* Faint gray weekday lettering */
+    margin-bottom: 8px;
+}
+
+.calendar-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 4px;
+}
+
+.calendar-day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    border-radius: 50%; /* Perfect circle day grid buttons */
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s ease;
+}
+
+.calendar-day-cell:hover:not(.empty-cell):not(.selected-day) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.calendar-day-cell.empty-cell {
+    cursor: default;
+}
+
+/* Selected Highlight State Context Matching reference illustration */
+.calendar-day-cell.selected-day {
+    background-color: var(--primary) !important;
+    color: #000000 !important; /* High contrast text overlay background circle item */
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Custom Category Grid Dropdown & Inline Popover (Matches image_85c425/85cb49)
+   ========================================================================== */
+.category-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+}
+
+.select-trigger-box {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 0.94rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s ease;
+}
+
+.select-trigger-box:hover {
+    border-color: var(--ring);
+}
+
+.category-menu-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background-color: #141722; /* Pure slate-dark shade mapping */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+    z-index: 10005;
+}
+
+.category-option-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.category-option-item:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.category-option-item.selected {
+    background-color: rgba(58, 180, 242, 0.08);
+    color: #3ab4f2;
+}
+
+/* Inline Creator Drawer Box Settings (Matches image_85cb49.png) */
+.custom-cat-creation-box {
+    margin-top: 10px;
+    background-color: #141722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-elegant);
+}
+
+.cat-creation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn-cat-action {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: background-color 0.15s ease, filter 0.15s ease;
+}
+
+.btn-cat-cancel {
+    background-color: transparent;
+    color: #94a3b8;
+}
+
+.btn-cat-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.btn-cat-confirm {
+    background-color: var(--primary);
+    color: #000000;
+}
+
+.btn-cat-confirm:hover {
+    filter: brightness(1.1);
+}
+
+/* Scrollable Inner Content Area */
+.category-options-list {
+    max-height: 160px;          /* Limits the floating menu height to about 4-5 items */
+    overflow-y: auto;           /* Triggers vertical scrollbar when overflowed */
+    overflow-x: hidden;         /* Prevents messy horizontal shifting */
+    padding-right: 4px;         /* Buffer space for the custom scroll track */
+    
+    /* Native scrollbar parameters for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+/* Custom Scrollbar for Chrome, Safari, and newer Edge versions */
+.category-options-list::-webkit-scrollbar {
+    width: 4px;                 /* Extra thin matching a sleek floating panel drop list */
+}
+
+.category-options-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.category-options-list::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+
+.category-options-list::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
